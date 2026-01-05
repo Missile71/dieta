@@ -1,0 +1,7 @@
+{
+  "name": "dieta",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
