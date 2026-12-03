@@ -1,0 +1,23 @@
+/* Riduce l'altezza dei segment button nella toolbar */
+:host {
+  ion-segment-button {
+    height: 36px;
+    min-height: 36px;
+    --padding-top: 4px;
+    --padding-bottom: 4px;
+    --padding-start: 8px;
+    --padding-end: 8px;
+    --indicator-height: 2px;
+  }
+  ion-segment {
+    height: 36px;
+    min-height: 36px;
+  }
+
+  ion-toolbar.segment-toolbar {
+    --min-height: 40px;
+    --padding-top: 0;
+    --padding-bottom: 0;
+    align-items: center;
+  }
+}

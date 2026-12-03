@@ -1,0 +1,12 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-title>Stampa</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  <pdf-viewer [src]="src" [render-text]="true" [original-size]="false"
+    style="display:block; height: 100vh;"></pdf-viewer>
+</ion-content>

@@ -6,31 +6,104 @@ export const routes: Routes = [
     path: 'tabs',
     component: TabsPage,
     children: [
-      {
-        path: 'tab1',
-        loadComponent: () =>
-          import('../tab1/tab1.page').then((m) => m.Tab1Page),
+       {
+        path: 'utility',
+        children: [
+          {
+            path: '',
+            pathMatch: 'full',
+            loadComponent: () =>
+              import('../pages/utility/utility.page').then(m => m.UtilityPage),
+          },
+          {
+            path: 'stampa',
+            loadComponent: () =>
+             import('../pages/stampa/stampa.page').then((m) => m.StampaPage),
+          },
+          {
+            path: 'backup-restore',
+            loadComponent: () =>
+              import('../pages/backup-restore/backup-restore.page').then(m => m.BackupRestorePage)
+          },
+        ],
       },
       {
-        path: 'tab2',
-        loadComponent: () =>
-          import('../tab2/tab2.page').then((m) => m.Tab2Page),
+        path: 'pasti',
+        children: [
+          {
+            path: '',
+            pathMatch: 'full',
+            loadComponent: () =>
+              import('../pages/pasti/pasti.page').then(m => m.PastiPage),
+          },
+          {
+            path: 'verifica-settimana',
+            loadComponent: () =>
+              import('../pages/verifica-settimana/verifica-settimana.page')
+                .then(m => m.VerificaSettimanaPage),
+          },
+        ],
       },
       {
-        path: 'tab3',
+        path: 'pietanze',
         loadComponent: () =>
-          import('../tab3/tab3.page').then((m) => m.Tab3Page),
+          import('../pages/pietanze/pietanze.page').then((m) => m.PietanzePage),
+      },
+      {
+        path: 'datimedici',
+        loadComponent: () =>
+          import('../pages/datimedici/datimedici.page').then((m) => m.DatimediciPage),
+      },
+      {
+        path: 'indicazioni',
+        children: [
+          {
+            path: '',
+            pathMatch: 'full',
+            loadComponent: () =>
+              import('../pages/indicazioni/indicazioni.page').then((m) => m.IndicazioniPage),
+          }
+        ],
+
+      },
+      {
+        path: 'stampa',
+        children: [
+          {
+            path: '',
+            pathMatch: 'full',
+            loadComponent: () =>
+              import('../pages/stampa/stampa.page').then((m) => m.StampaPage),
+          },
+          {
+            path: 'backup-restore',
+            loadComponent: () =>
+              import('../pages/backup-restore/backup-restore.page').then(m => m.BackupRestorePage)
+          },
+        ],
+
+      },
+      {
+        path: 'backup-restore',
+        children: [
+          {
+            path: '',
+            loadComponent: () =>
+              import('../pages/backup-restore/backup-restore.page').then(m => m.BackupRestorePage)
+          },
+        ],
+
       },
       {
         path: '',
-        redirectTo: '/tabs/tab1',
+        redirectTo: '/app/tabs/pasti',
         pathMatch: 'full',
       },
     ],
   },
   {
     path: '',
-    redirectTo: '/tabs/tab1',
+    redirectTo: '/app/tabs/pasti',
     pathMatch: 'full',
   },
 ];

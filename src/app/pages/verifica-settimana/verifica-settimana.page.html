@@ -1,0 +1,116 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-title>verifica</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="caricaPastiRange()">
+        <ion-icon slot="icon-only" name="today-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-grid fixed class="ion-no-padding">
+      <ion-row class="ion-no-padding">
+        <ion-col size="2" class="ion-no-padding ion-padding-start">
+          <ion-button (click)="indietro()">
+            <ion-icon slot="icon-only" name="chevron-back"></ion-icon>
+          </ion-button>
+        </ion-col>
+        <ion-col size="4" class="ion-padding-vertical">{{dataInizio | date: 'EE dd/MM/yyyy'}}</ion-col>
+        <ion-col size="4" class="ion-text-right ion-padding-vertical">{{dataFine | date: 'EE dd/MM/yyyy'}}</ion-col>
+        <ion-col size="2" class="ion-text-right ion-no-padding ion-padding-end">
+          <ion-button (click)="avanti()">
+            <ion-icon slot="icon-only" name="chevron-forward"></ion-icon>
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-toolbar>
+  <ion-toolbar class="segment-toolbar">
+    <ion-segment value="" [scrollable]="true" (ionChange)="onSegmentChange($event)">
+      <ion-segment-button value="">
+        <ion-label class="ion-no-margin">Tutti</ion-label>
+      </ion-segment-button>
+      @for (item of variabili.cibo; track item) {
+        <ion-segment-button [value]="item.nome">
+          <ion-label class="ion-no-margin">{{item.nome}}</ion-label>
+        </ion-segment-button>
+      }
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  @for (item of risultato; track item) {
+    @if (item.frequenza>item.totale) {
+      <ion-item color="warning" (click)="quando(item)">
+        <ion-label>
+          <p>{{item.categoria}}</p>
+          <h1>{{item.nome}}</h1>
+          <h3><b>{{item.nota}}</b></h3>
+          <p>Frequenza settimanale: {{item.frequenza}}</p>
+          <p>Totale: {{item.totale}}</p>
+        </ion-label>
+      </ion-item>
+    }
+    @if (item.frequenza==item.totale) {
+      <ion-item color="primary" (click)="quando(item)">
+        <ion-label>
+          <p>{{item.categoria}}</p>
+          <h1>{{item.nome}}</h1>
+          <h3><b>{{item.nota}}</b></h3>
+          <p>Frequenza settimanale: {{item.frequenza}}</p>
+          <p>Totale: {{item.totale}}</p>
+        </ion-label>
+      </ion-item>
+    }
+    @if (item.frequenza<item.totale) {
+      <ion-item color="danger" (click)="quando(item)">
+        <ion-label>
+          <p>{{item.categoria}}</p>
+          <h1>{{item.nome}}</h1>
+          <h3><b>{{item.nota}}</b></h3>
+          <p>Frequenza settimanale: {{item.frequenza}}</p>
+          <p>Totale: {{item.totale}}</p>
+        </ion-label>
+      </ion-item>
+    }
+  }
+
+  <ion-accordion-group>
+    <ion-accordion>
+      <ion-item slot="header" color="light">
+        <ion-label>Senza limiti</ion-label>
+      </ion-item>
+      <div slot="content">
+
+        @for (item of sempre; track item) {
+          @if (item.totale > 0) {
+            <ion-item color="primary" (click)="quando(item)">
+              <ion-label>
+                <p>{{item.categoria}}</p>
+                <h1>{{item.nome}}</h1>
+                <h3><b>{{item.nota}}</b></h3>
+                <p>Totale: {{item.totale}}</p>
+              </ion-label>
+            </ion-item>
+          }
+          @if (item.totale == 0) {
+            <ion-item color="warning" (click)="quando(item)">
+              <ion-label>
+                <p>{{item.categoria}}</p>
+                <h1>{{item.nome}}</h1>
+                <h3><b>{{item.nota}}</b></h3>
+                <p>Totale: {{item.totale}}</p>
+              </ion-label>
+            </ion-item>
+          }
+        }
+      </div>
+    </ion-accordion>
+  </ion-accordion-group>
+
+</ion-content>

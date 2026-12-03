@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/app/tabs/utility"></ion-back-button>
+    </ion-buttons>
+    <ion-title>stampa</ion-title>
+    @if (false) {
+      <ion-buttons slot="end">
+        <ion-button (click)="onClick()">
+          Backup
+        </ion-button>
+      </ion-buttons>
+    }
+  </ion-toolbar>
+  <ion-toolbar>
+
+    <ion-segment [(ngModel)]="tabSelezionato">
+      <ion-segment-button value="inizio">
+        <ion-label>Data inizio</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="fine">
+        <ion-label>Data fine</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (tabSelezionato == 'inizio') {
+    <div>
+      <ion-datetime (ionChange)="dataInizioChange($event)" presentation="date" size="cover" [value]="dataI"
+      [firstDayOfWeek]="primoGiornoSettimana"></ion-datetime>
+    </div>
+  }
+  @if (tabSelezionato == 'fine') {
+    <div>
+      <ion-datetime (ionChange)="dataFineChange($event)" presentation="date" size="cover" [value]="dataF"
+      [firstDayOfWeek]="primoGiornoSettimana"></ion-datetime>
+    </div>
+  }
+
+  <div class="ion-padding">
+    <ion-button (click)="stampa()" expand="block">
+      Stampa
+    </ion-button>
+  </div>
+</ion-content>

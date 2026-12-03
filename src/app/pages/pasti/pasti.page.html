@@ -1,0 +1,252 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Registro pasti</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="verifica()">
+        <ion-icon slot="start" name="checkmark-outline"></ion-icon>
+        Verifica
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (variabili.cibo.length == 0 || variabili.tipoPasto.length == 0) {
+    <ion-item color="success" (click)="vaiPasti()">
+      <ion-label>Inserisci prima i cibi e i pasti per poter registrare la tua dieta</ion-label>
+    </ion-item>
+  }
+  @if (needBackup) {
+    <ion-item color="danger" (click)="vaiBackup()">
+      <ion-label>Non è stato fatto il backup da almeno 1 settimana</ion-label>
+    </ion-item>
+  }
+  <ion-datetime (ionChange)="filtroPasti($event)" presentation="date" size="cover" [firstDayOfWeek]="primoGiornoSettimana"></ion-datetime>
+
+  <ion-item>
+    <ion-textarea autoGrow="true" labelPlacement="stacked" placeholder="Attività fisica, note"
+    label="Attività fisica, note" name="notaGiorno" [(ngModel)]="notaGiorno"></ion-textarea>
+  </ion-item>
+
+  <div class="ion-padding-horizontal">
+    @for (giorno of pastiFiltro; track giorno) {
+      <ion-list>
+        @for (item of variabili.tipoPasto; track item) {
+          <ion-item button (click)="addCibo(item)" color="tertiary" detail="false">
+            <ion-label>
+              <h3><b>{{item.nome | uppercase}}</b></h3>
+            </ion-label>
+          </ion-item>
+          @for (cibo of giorno[item.nome]; track cibo; let i = $index) {
+            <ion-item button (click)="deleteCibo(item,cibo, i)" detail="false">
+              <ion-label class="ion-padding-start">
+                <h3>{{cibo.nome}} </h3>
+                @if (cibo.nota) {
+                  <p>{{cibo.nota}}</p>
+                }
+              </ion-label>
+            </ion-item>
+          }
+        }
+        <!-- <ion-item button (click)="addCibo('colazione')" color="tertiary">
+        <ion-label>
+          <h3><b>COLAZIONE</b></h3>
+        </ion-label>
+      </ion-item>
+      <ion-item button *ngFor="let cibo of giorno['colazione']; let i = index" (click)="deleteCibo('colazione',cibo, i)">
+        <ion-label class="ion-padding-start">
+          <h3>{{cibo.nome}} </h3>
+          <p *ngIf="cibo.nota">{{cibo.nota}}</p>
+        </ion-label>
+      </ion-item>
+      <ion-item button (click)="addCibo('pranzo')" color="tertiary">
+        <ion-label>
+          <h3><b>PRANZO</b></h3>
+        </ion-label>
+      </ion-item>
+      <ion-item button *ngFor="let cibo of giorno['pranzo']; let i = index" (click)="deleteCibo('pranzo',cibo, i)">
+        <ion-label class="ion-padding-start">
+          <h3>{{cibo.nome}}</h3>
+          <p *ngIf="cibo.nota">{{cibo.nota}}</p>
+        </ion-label>
+      </ion-item><ion-item button (click)="addCibo('merenda')" color="tertiary">
+      <ion-label>
+        <h3><b>MERENDA</b></h3>
+      </ion-label>
+    </ion-item>
+    <ion-item button *ngFor="let cibo of giorno['merenda']; let i = index" (click)="deleteCibo('merenda',cibo, i)">
+      <ion-label class="ion-padding-start">
+        <h3>{{cibo.nome}}</h3>
+        <p *ngIf="cibo.nota">{{cibo.nota}}</p>
+      </ion-label>
+    </ion-item>
+    <ion-item button (click)="addCibo('cena')" color="tertiary">
+      <ion-label>
+        <h3><b>CENA</b></h3>
+      </ion-label>
+    </ion-item>
+    <ion-item button *ngFor="let cibo of giorno['cena']; let i = index" (click)="deleteCibo('cena',cibo, i)">
+      <ion-label class="ion-padding-start">
+        <h3>{{cibo.nome}}</h3>
+        <p *ngIf="cibo.nota">{{cibo.nota}}</p>
+      </ion-label>
+    </ion-item> -->
+  </ion-list>
+}
+
+</div>
+
+<!-- <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+<ion-fab-button (click)="addCibo()">
+  <ion-icon name="add"></ion-icon>
+</ion-fab-button>
+</ion-fab> -->
+
+<ion-modal [isOpen]="sceltaCibo" (willDismiss)="onWillDismiss($event)" [initialBreakpoint]="1"
+  [breakpoints]="[0.5, 0.75, 1]">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar color="secondary">
+        @if (step > 0) {
+          <ion-buttons slot="start">
+            <ion-button (click)="indietroPasto()">
+              <ion-icon slot="start" name="chevron-back"></ion-icon>
+              indietro
+            </ion-button>
+          </ion-buttons>
+        }
+        <ion-buttons slot="end">
+          <ion-button (click)="cancel()">Chiudi</ion-button>
+        </ion-buttons>
+        <ion-title>{{pastoSelezionato.nome}}</ion-title>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="ion-padding">
+      @if (step==0) {
+        <ion-list>
+          @for (item of variabili.tipoPasto; track item) {
+            <ion-item button (click)="selezionaPasto(item)" detail="true"><ion-label>
+              <h3>{{item.nome}}</h3>
+            </ion-label></ion-item>
+          }
+          <!-- <ion-item button (click)="selezionaPasto('colazione')"><ion-label>
+          <h3>Colazione</h3>
+        </ion-label></ion-item>
+        <ion-item button (click)="selezionaPasto('pranzo')"><ion-label>
+          <h3>Pranzo</h3>
+        </ion-label></ion-item>
+        <ion-item button (click)="selezionaPasto('cena')"><ion-label>
+          <h3>Cena</h3>
+        </ion-label></ion-item> -->
+      </ion-list>
+    }
+    @if (step==1) {
+      <ion-list>
+        @for (item of variabili.cibo; track item) {
+          <ion-item button (click)="selezionaCategoria(item.nome)" detail="true"><ion-label>
+            <h3>{{item.nome}}</h3>
+          </ion-label></ion-item>
+        }
+      </ion-list>
+    }
+    @if (step==1) {
+      <ion-button (click)="fuoriElenco()" expand="block" >
+        <ion-icon slot="start" name="add"></ion-icon>
+        Pietanza fuori elenco
+      </ion-button>
+    }
+    @if (step==2) {
+      <ion-list>
+        @for (item of ciboCategoria; track item) {
+          <ion-item button (click)="selezionaCibo(item)"
+            [color]="pietanza==item ? 'primary' : ''" detail="false"><ion-label>
+            <h3>{{item.nome}} ({{item.frequenza}})</h3>
+            <p>{{item.nota}}</p>
+          </ion-label></ion-item>
+        }
+        <ion-item>
+          <ion-input type="text" placeholder="Note (es. il peso)" label="nota" name="notaPietanza"
+          [(ngModel)]="notaPietanza" (ionInput)="notaPietanza = $event.detail.value + ''"></ion-input>
+        </ion-item>
+      </ion-list>
+    }
+
+    <!-- <ion-item>
+    <ion-radio-group value="" label="Pasto" placeholder="Seleziona un pasto" [(ngModel)]="pastoSelezionato">
+      <ion-radio value="colazione">Colazione</ion-radio><br />
+      <ion-radio value="pranzo">Pranzo</ion-radio><br />
+      <ion-radio value="cena">Cena</ion-radio>
+    </ion-radio-group>
+  </ion-item> -->
+  <!-- <ion-item>
+  <ion-select interface="action-sheet" value="" label="Categoria" placeholder="Seleziona una categoria"
+    [(ngModel)]="categoria" (ionChange)="filtraCibo()">
+    <ion-select-option *ngFor="let item of variabili.cibo" [value]="item.nome">{{item.nome}}</ion-select-option>
+  </ion-select>
+</ion-item> -->
+<!-- <ion-item>
+<ion-select interface="action-sheet" value="" label="Pietanza" placeholder="Seleziona una categoria"
+  [(ngModel)]="pietanza">
+  <ion-select-option *ngFor="let item of ciboCategoria" [value]="item">{{item.nome}}
+  ({{item.frequenza}}) - {{item.nota}}</ion-select-option>
+</ion-select>
+</ion-item>
+<ion-item>
+  <ion-input type="text" placeholder="Note (es. il peso)" label="nota" name="notaPietanza"
+    [(ngModel)]="notaPietanza" [ngModelOptions]="{ standalone: true }"
+  (ionInput)="notaPietanza = $event.detail.value + ''"></ion-input>
+</ion-item> -->
+
+
+</ion-content>
+@if (step==2) {
+  <ion-footer>
+    <ion-toolbar>
+      <!-- <ion-button (click)="confirm(true)" [strong]="true" expand="block" class="ion-margin-top"
+    color="primary">Salva e chiudi</ion-button> -->
+    <ion-button (click)="confirm()" [strong]="true" expand="block" class="ion-margin-top"
+    color="primary">Salva</ion-button>
+  </ion-toolbar>
+</ion-footer>
+}
+
+</ng-template>
+</ion-modal>
+
+<ion-modal [isOpen]="modalPietanza" (willDismiss)="onWillDismiss($event)">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar color="secondary">
+        <ion-buttons slot="start">
+          <ion-button (click)="salvaPietanza()">
+            Salva
+          </ion-button>
+        </ion-buttons>
+        <ion-buttons slot="end">
+          <ion-button (click)="cancel()">Chiudi</ion-button>
+        </ion-buttons>
+        <ion-title>{{pastoSelezionato.nome}}</ion-title>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="ion-padding">
+      <ion-item>
+        <ion-input label="Nome" labelPlacement="stacked" type="text" placeholder="Nome pietanza"
+        [(ngModel)]="cibo.nome"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-input label="Nota" labelPlacement="stacked" type="text" placeholder="Nota"
+        [(ngModel)]="cibo.nota"></ion-input>
+      </ion-item>
+    </ion-content>
+  </ng-template>
+</ion-modal>
+
+</ion-content>
+@if (isKeyboard) {
+  <ion-footer>
+    <ion-toolbar>
+      <ion-button (click)="salvaNotaGiorno()" [strong]="true" expand="block" class="ion-margin-top"
+      color="primary">Salva</ion-button>
+    </ion-toolbar>
+  </ion-footer>
+}

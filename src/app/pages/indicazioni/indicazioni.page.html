@@ -1,0 +1,51 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Info e Note</ion-title>
+    @if (false) {
+      <ion-buttons slot="end">
+        <ion-button (click)="onClick()">
+          Consigli
+        </ion-button>
+      </ion-buttons>
+    }
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @for (nota of variabili.note; track nota; let i = $index) {
+    <ion-item (click)="delete(i)">
+      <ion-label [innerHTML]="nota | newlineToBr"></ion-label>
+    </ion-item>
+  }
+
+  <ion-modal [isOpen]="isModalOpen" [initialBreakpoint]="0.75"
+    [breakpoints]="[0.5, 0.75, 1]">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Aggiungi nota</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="chiudi()">Chiudi</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <ion-item>
+          <ion-textarea [autoGrow]="true" label="Nuova nota" labelPlacement="stacked"
+          placeholder="Inserisci la nota" [(ngModel)]="nuovaNota"></ion-textarea>
+        </ion-item>
+        <ion-button (click)="salvaNota()" expand="block" class="ion-margin-top">
+          Conferma
+        </ion-button>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+</ion-content>
+<ion-footer>
+  <ion-toolbar class="ion-padding-horizontal">
+    <ion-button (click)="apri()" expand="block" class="ion-margin-top">
+      nuova nota
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>

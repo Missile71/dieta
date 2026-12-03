@@ -1,0 +1,38 @@
+<ion-header>
+  <ion-toolbar color="primary">
+
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-title>Backup / Restore</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-segment [(ngModel)]="tabSelezionato" (ionChange)="onSegmentChange($event)" [scrollable]="true">
+      <ion-segment-button value="pasti.json">
+        <ion-label>Pasti</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="cibo.json">
+        <ion-label>Pietanze</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="tipopasto.json">
+        <ion-label>Tipo pasto</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="note.json">
+        <ion-label>Note</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="datimedici.json">
+        <ion-label>Dati medici</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="ion-text-center ion-padding">Ultimo backup il {{dataBackup | date: 'dd/MM/yyyy HH:mm'}}</div>
+  <ion-button expand="block" (click)="backup()" class="ion-margin-top">Backup</ion-button>
+  <div class="ion-margin-bottom ion-text-center">Salva una copia dei dati</div>
+  <ion-button expand="block" (click)="pickFile()" class="ion-margin-top">Seleziona file per il ripristino</ion-button>
+  <div class="ion-text-center">Ripristina i dati da una copia salvata</div>
+  <!-- input file nascosto -->
+  <input #fileInput type="file" accept=".json,application/json,text/json" hidden (change)="onFileSelected($event)" />
+</ion-content>

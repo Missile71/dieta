@@ -1,0 +1,41 @@
+/* ============================================================
+   SAFE AREA UNIVERSALE PER IONIC 8 + CAPACITOR 7
+   Gestisce automaticamente header, footer e content
+   in modalità edge-to-edge su iOS e Android.
+   ============================================================ */
+
+// /* HEADER: evita che vada sotto la status bar */
+// ion-header {
+//   padding-top: env(safe-area-inset-top);
+// }
+
+// /* TOOLBAR dentro header */
+// ion-header ion-toolbar {
+//   padding-top: env(safe-area-inset-top);
+// }
+
+// /* FOOTER: evita che vada sotto la gesture / navigation bar */
+// ion-footer {
+//   padding-bottom: env(safe-area-inset-bottom);
+// }
+
+// ion-footer ion-toolbar {
+//   padding-bottom: env(safe-area-inset-bottom);
+// }
+
+/* CONTENT: padding dinamico in base alle safe areas */
+ion-content {
+  /* Safe areas superiori e inferiori */
+  //--padding-top: env(safe-area-inset-top);
+  --padding-bottom: env(safe-area-inset-bottom) !important;
+
+  /* Offsets per scroll corretto */
+  //--offset-top: env(safe-area-inset-top);
+  --offset-bottom: env(safe-area-inset-bottom) !important;
+}
+
+/* Per contenuti fullscreen più complessi (es. immagini piene) */
+.fullscreen-content {
+  padding-top: calc(var(--ion-safe-area-top) + env(safe-area-inset-top));
+  padding-bottom: calc(var(--ion-safe-area-bottom) + env(safe-area-inset-bottom));
+}

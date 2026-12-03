@@ -1,0 +1,12 @@
+:host {
+  /* Colora il valore selezionato nel select chiuso */
+  .select-utility {
+    color: var(--ion-color-primary);
+  }
+
+  /* Colora la voce selezionata nell'action sheet aperto */
+  ::ng-deep ion-action-sheet button[aria-checked="true"] {
+    color: var(--ion-color-primary);
+    font-weight: 600;
+  }
+}

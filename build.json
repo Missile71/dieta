@@ -1,0 +1,11 @@
+{
+  "android": {
+    "release": {
+      "keystore": "chiave.jks",
+      "storePassword": "missile",
+      "alias": "key0",
+      "password": "missile",
+      "keystoreType": ""
+    }
+  }
+}

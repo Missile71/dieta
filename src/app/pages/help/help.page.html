@@ -1,0 +1,51 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+
+    @if (!help && !helptmp) {
+      <ion-buttons slot="start">
+        <ion-back-button defaultHref="/app/tabs/utility"></ion-back-button>
+      </ion-buttons>
+    }
+
+    @if (help || helptmp) {
+      <ion-buttons slot="end">
+        <ion-button (click)="cancel()">Chiudi</ion-button>
+      </ion-buttons>
+    }
+    @if (help) {
+      <ion-title>{{help?.titolo}}</ion-title>
+    }
+    @if (helptmp) {
+      <ion-title>{{helptmp?.titolo}}</ion-title>
+    }
+    @if (!help && !helptmp) {
+      <ion-title>Help</ion-title>
+    }
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (help) {
+    <span [innerHTML]="$safeNavigationMigration(help?.testo)" class="ion-text-justify"></span>
+  }
+  @if (helptmp) {
+    <span [innerHTML]="$safeNavigationMigration(helptmp?.testo)" class="ion-text-justify"></span>
+  }
+  @if (!help && !helptmp) {
+    <ion-list>
+      @for (item of listaHelp; track item) {
+        <ion-item button (click)="vistaHelp(item)">
+          <ion-label>{{item?.titolo}}</ion-label>
+        </ion-item>
+      }
+    </ion-list>
+  }
+
+</ion-content>
+<ion-footer>
+  <ion-toolbar class="ion-padding">
+    @if (help && !help.visto) {
+      <span>Visualizzerò questo help solo la prima volta che entri nella maschera, poi potrai consultarlo dalla sezione utility</span>
+    }
+  </ion-toolbar>
+</ion-footer>

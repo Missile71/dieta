@@ -1,0 +1,77 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Utility</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="caricaNotificheAttive()">
+        <ion-icon slot="icon-only" name="refresh-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding-vertical">
+  <ion-item button [routerLink]="['/app/tabs/utility/backup-restore']">
+    <ion-icon slot="start" name="cloud-download-outline"></ion-icon>
+    <ion-label>Backup/Restore</ion-label>
+  </ion-item>
+  <ion-item button [routerLink]="['/app/tabs/utility/stampa']">
+    <ion-icon slot="start" name="print-outline"></ion-icon>
+    <ion-label>Stampa</ion-label>
+  </ion-item>
+  <ion-item>
+    <ion-icon slot="start" name="calendar-number-outline"></ion-icon>
+    <ion-label>
+      <h3>Primo giorno della settimana</h3>
+      <ion-select class="select-utility" label="Seleziona il giorno" placeholder="" interface="action-sheet" [(ngModel)]="primoGiornoSettimana" cancelText="Annulla"
+        (ionChange)="cambiaPrimoGiorno($event)">
+        <ion-select-option value="1">Lunedì</ion-select-option>
+        <ion-select-option value="2">Martedì</ion-select-option>
+        <ion-select-option value="3">Mercoledì</ion-select-option>
+        <ion-select-option value="4">Giovedì</ion-select-option>
+        <ion-select-option value="5">Venerdì</ion-select-option>
+        <ion-select-option value="6">Sabato</ion-select-option>
+        <ion-select-option value="0">Domenica</ion-select-option>
+      </ion-select>
+    </ion-label>
+  </ion-item>
+
+  <ion-item button [routerLink]="['/help']">
+    <ion-icon slot="start" name="help-circle-outline"></ion-icon>
+    <ion-label>Help</ion-label>
+  </ion-item>
+
+  <ion-item lines="full">
+    <ion-icon slot="start" name="notifications-outline"></ion-icon>
+    <ion-label>
+      <h3>Notifiche attive</h3>
+      <p>{{notificheAttive.length}} programmate</p>
+    </ion-label>
+  </ion-item>
+
+  @if (notificheAttive.length > 0) {
+    <ion-list>
+      @for (notifica of notificheAttive; track notifica) {
+        <ion-item>
+          <ion-label>
+            <h3>{{notifica.title}}</h3>
+            @if (notifica.body.length > 0) {
+              <p>{{notifica.body}}</p>
+            }
+            <p>ID {{notifica.id}} - {{notifica.quando}}</p>
+          </ion-label>
+        </ion-item>
+      }
+    </ion-list>
+  }
+
+  @if (notificheAttive.length == 0) {
+    <ion-item>
+      <ion-label>Nessuna notifica attiva</ion-label>
+    </ion-item>
+  }
+</ion-content>
+<ion-footer class="ion-no-border">
+  <ion-toolbar class="ion-padding-horizontal ion-no-border">
+    {{versione}}
+  </ion-toolbar>
+</ion-footer>

@@ -1,0 +1,130 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <!-- <ion-buttons slot="start">
+    <ion-button (click)="addTipo()">
+      <ion-icon slot="start" name="add"></ion-icon> Tipo
+    </ion-button>
+  </ion-buttons> -->
+  <ion-title>Dati medici</ion-title>
+  <!-- <ion-buttons slot="end">
+  <ion-button (click)="cerca()">
+    <ion-icon slot="icon-only" name="search-circle-outline"></ion-icon>
+  </ion-button>
+</ion-buttons> -->
+</ion-toolbar>
+<ion-toolbar>
+  <ion-segment value="" [scrollable]="true" (ionChange)="onSegmentChange($event)">
+    <ion-segment-button value="">
+      <ion-label>Tutti</ion-label>
+    </ion-segment-button>
+    @for (item of variabili.datiMedici.tipodato; track item) {
+      <ion-segment-button [value]="item">
+        <ion-label>{{item}}</ion-label>
+      </ion-segment-button>
+    }
+  </ion-segment>
+</ion-toolbar>
+</ion-header>
+
+
+<ion-content class="ion-padding-vertical">
+  @for (voce of valoriFiltrati; track voce; let i = $index) {
+    <ion-item (click)="delete(voce)">
+      <ion-label class="ion-no-margin">
+        <ion-grid>
+          <ion-row>
+            <ion-col size="4" class="ion-no-padding">{{voce.data | date: 'dd/MM/yyyy'}}</ion-col>
+            <ion-col size="8" class="ion-no-padding">{{voce.tipo}}<br>{{voce.valore}}</ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-label>
+    </ion-item>
+  }
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button>
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+    <ion-fab-list side="top">
+      <ion-fab-button (click)="addDato()">
+        <ion-icon name="analytics-outline"></ion-icon>
+      </ion-fab-button>
+      <ion-fab-button (click)="addTipo()">
+        <ion-icon name="apps-outline"></ion-icon>
+      </ion-fab-button>
+    </ion-fab-list>
+  </ion-fab>
+
+  <ion-modal [isOpen]="isModalDato" [initialBreakpoint]="0.75" [breakpoints]="[0.5, 0.75, 1]">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar color="secondary">
+          <ion-buttons slot="start">
+            <ion-button (click)="chiudi()">Chiudi</ion-button>
+          </ion-buttons>
+          <ion-title>Dato medico</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="salvaDato()">Salva</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <ion-item>
+          <ion-label>Data</ion-label>
+          <ion-datetime-button datetime="datetime"></ion-datetime-button>
+        </ion-item>
+        <ion-item>
+          <ion-label>Tipo</ion-label>
+          <ion-select [(ngModel)]="tipoDato" interface="action-sheet" placeholder="Seleziona il tipo di dato">
+            @for (voce of variabili.datiMedici.tipodato; track voce; let i = $index) {
+              <ion-select-option [value]="voce"
+              >{{voce}}</ion-select-option>
+            }
+          </ion-select>
+        </ion-item>
+        <ion-item>
+          <ion-label class="ion-margin-end">Valore</ion-label>
+          <ion-input type="text" placeholder="" [(ngModel)]="valoreDato"></ion-input>
+        </ion-item>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <!-- Keep the datetime instance mounted once so the button can always find it -->
+  <ion-modal [keepContentsMounted]="true">
+    <ng-template>
+      <ion-datetime presentation="date" id="datetime" [(ngModel)]="dataDato"></ion-datetime>
+    </ng-template>
+  </ion-modal>
+
+
+
+  <ion-modal [isOpen]="isModalTipoDato" [initialBreakpoint]="0.75" [breakpoints]="[0.5, 0.75, 1]">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar color="secondary">
+          <ion-buttons slot="start">
+            <ion-button (click)="chiudi()">Chiudi</ion-button>
+          </ion-buttons>
+          <ion-title>Tipo di dato</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="salvaTipoDato()">Salva</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <ion-input type="text" placeholder="" label="Tipo di dato" labelPlacement="stacked"
+        [(ngModel)]="tipoDato"></ion-input>
+        <ion-item-divider color="tertiary" class="ion-margin-top">
+          <ion-label>Valori presenti</ion-label>
+        </ion-item-divider>
+        @for (voce of variabili.datiMedici.tipodato; track voce; let i = $index) {
+          <ion-item>
+            {{voce}}
+          </ion-item>
+        }
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+</ion-content>

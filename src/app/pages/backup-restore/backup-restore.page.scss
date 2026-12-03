@@ -1,0 +1,11 @@
+ion-segment {
+  /* evita l'andata a capo e lascia che il bottone cresca quanto serve */
+  ion-segment-button {
+    flex: 0 0 auto;
+    min-width: max-content;
+  }
+
+  ion-label {
+    white-space: nowrap;
+  }
+}

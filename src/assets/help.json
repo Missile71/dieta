@@ -1,0 +1,38 @@
+[
+  {
+    "id": "pasti",
+    "titolo": "Sezione pasti",
+    "testo": "Qui è dove inserirete i pasti giornalieri.<p><b>Calendario</b> ovviamente qui selezioni il giorno per il quale inserirai i pasti</p><p><b>Note</b> il campo note è un campo libero dove puoi inserire qualsiasi annotazione relativa alla giornata: attività fisica, condizioni particolari che hanno influito sull'alimentazione</p><p><b>Pasti</b> qui sono elencati i pasti configurati, toccando il pasto si presenterà l'elenco delle pietanze disponibili che potrai inserire completandole con eventuali note</p>",
+    "visto": false
+  },{
+    "id": "verifica",
+    "titolo": "Sezione verifica pasti",
+    "testo": "Andamento della settimana.<p>Questo è l'elenco dei cibi concessi, l'ordine non è casuale, ma in base a quante volte potrete consumare quel particolare cibo, maggiore è il numero più in alto sarà nella lista. Potrete cambiare settimana con le frecce in alto, mentre a sinitra nella barra c'è il tasto per tornare alla settimana odierna. Subito sopra l'elenco è presente un filtro per poter visualizzare una sola categoria di cibo alla volta.</p>",
+    "visto": false
+  },
+  {
+    "id": "pietanze",
+    "titolo": "Sezione pietanze",
+    "testo": "Questa è la base dati usata per compilare i tuoi pasti<p><b>Pietnaze</b> sono i cibi consentiti nella dieta, ogni pietanza sarà composta da <i>Categoria</i>, <i>Nome</i> e <i>Frequenza</i> ossia quante volte la settimana potrai mangiarla</p><p><b>Categorie</b> è la suddivisione delle pietanze per una selezione più agile. La scelta di quali categorie è assolutamente arbitraria (proteine, carboidrati, verdure o cose buone e cose meno buone), scegli tu</p><p><b>Pasti</b> sono quelli che il tuo regime alimentare ti concede, di base ci sono i 3 pasti principali, ma se vuoi potrai modificarli o aggiungerne ad es. se ti sono concessi degli spuntini.</p>",
+    "visto": false
+  },
+  {
+    "id": "indicazioni",
+    "titolo": "Sezione indicazioni",
+    "testo": "Qui potrai inserire degli appunti/indicazioni eventualmente forniti dal dietista o consigli, anche metodi per cucinare una determinata pietanza, insomma qualsiasi cosa ti venga in mente.",
+    "visto": false
+  },
+  {
+    "id": "medici",
+    "titolo": "Sezione dati medici",
+    "testo": "Puoi tenere registrati i tuoi progressi, che sia la variazione di peso o i valori delle analisi che volevi correggere.<p>con il tasto <i>'tipo'</i> puoi aggiungere un'altra categoria di valori che potrai inserire con il tasto + in basso</p><p>il campo è completamente libero</p><p>Toccando la lente in alto a destra nella parte alta della maschera comparirà una barra. Qui ci sono tutti i tipi inseriti, con quelle voci potrai filtrare solo uno specifico dato</p>",
+    "visto": false
+  }
+  ,
+  {
+    "id": "utility",
+    "titolo": "Sezione utility",
+    "testo": "Questa è la parte che esula dalla compilazione della dieta vera e propria.<p><b>Backup</b> i dati di questa app non sono salvati esternamente al telefono, questo significa che perdendo il dispositivo o rimuovendo la app questi dati andrebbero persi. Se si vuole mantenere lo storico questa sezione permette di estrarre i dati di ogni sezione e salvarli al di fuori dell'applicazione (sul proprio cloud, inviarli via mail o in qualsiasi altro modo si ritenga opportuno)</p><p>In caso di reinstallazione della app è possibile ripristinare questi dati sempre da questo menu.</p><p><b>Stampa</b> permette di creare un file pdf con l'elenco dei pasti e le note entro un range di date, utili se dovessero essere forniti al medico curante</p><p><b>Primo giorno della settimana</b> quando vuoi cominciare a contare i 'limiti' della dieta? Se ad esempio fai la spesa il sabato allora potrai impostare il primo giorno alla domenica perché da allora avrai a disposizione una scorta completa del necessario ad affrontare la settimana, il giorno è comunque arbitrario</p>",
+    "visto": false
+  }
+]
